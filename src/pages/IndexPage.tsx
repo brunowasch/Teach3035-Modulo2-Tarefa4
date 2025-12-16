@@ -12,14 +12,16 @@ type TaskItem = {
 function IndexPage() {
   const { task, setTask } = useContext(TaskContext);
   const [tasks, setTasks] = useState<TaskItem[]>([]);
+  const [nextId, setNextId] = useState(0);
 
   const handleAddTask = (e: React.FormEvent) => {
     e.preventDefault();
     const newTask = {
-      id: tasks.length,
+      id: nextId,
       text: task,
       done: false,
     };
+    setNextId((prev) => prev + 1);
     setTasks([...tasks, newTask]);
     setTask("");
   };
@@ -63,7 +65,11 @@ function IndexPage() {
                   checked={item.done}
                   onChange={() => toggleDone(item.id)}
                 />
-                <span style={{ textDecoration: item.done ? "line-through" : "none" }}>
+                <span
+                  style={{
+                    textDecoration: item.done ? "line-through" : "none",
+                  }}
+                >
                   {item.text}
                 </span>
                 <button onClick={() => deleteTask(item.id)}>Excluir</button>
